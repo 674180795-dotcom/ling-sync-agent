@@ -12,7 +12,7 @@ export async function renderKnowledgeImages(draft:ContentDraft,variant:'cards'|'
   const database=await db(),prefix=`ling-${RENDERER_VERSION}-${key}-`;
   const cached=(await database.getAllFromIndex('media','draftId',draft.id)).filter(m=>m.name.startsWith(prefix)).sort((a,b)=>a.name.localeCompare(b.name));
   if(cached.length)return cached.map(({blob:_blob,draftId:_draft,...ref})=>ref);
-  if(!chrome.offscreen)throw new Error('当前浏览器不支持本地文章排版，请更新 Ego Lite');
+  if(!chrome.offscreen)throw new Error('当前浏览器不支持本地文章排版，请使用支持 offscreen API 的浏览器');
   if(!await chrome.offscreen.hasDocument()){
    creating??=chrome.offscreen.createDocument({url:'offscreen.html',reasons:[chrome.offscreen.Reason.DOM_PARSER,chrome.offscreen.Reason.BLOBS],justification:'在本地测量 Markdown 分页并导出图片，不上传文章。'}).finally(()=>{creating=undefined;});await creating;
   }
