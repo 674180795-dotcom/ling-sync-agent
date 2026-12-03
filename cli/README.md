@@ -3,7 +3,7 @@
 这个本地 npm 包通过只监听 `127.0.0.1:37187` 的桥接程序调用灵同步扩展。需要 Node 24.11–24.x、运行中的 Ego 和已加载对应候选的扩展。当前候选尚未经过真实 Ego 配对与平台端到端验收。
 
 ```sh
-npm install -g ./ling-sync-cli-0.1.1.tgz
+npm install -g https://github.com/674180795-dotcom/ling-sync-agent/raw/main/downloads/ling-sync-cli-0.1.3.tgz
 ling-sync bridge start
 ling-sync pair
 ```
