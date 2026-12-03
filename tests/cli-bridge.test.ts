@@ -1,0 +1,3 @@
+import {afterEach,expect,it,vi} from 'vitest';import {requireCliWindow,invalidateCliWindow} from '../src/core/cli-bridge';
+afterEach(()=>vi.unstubAllGlobals());
+it('closed or unbound window never falls back to another window',async()=>{let session=9;vi.stubGlobal('chrome',{storage:{session:{get:async()=>({cliBoundWindow:session}),remove:async()=>{session=-1;}},local:{get:async()=>({cliPair:{windowId:9,token:'x'}})}},windows:{get:async(id:number)=>({id})}});await expect(requireCliWindow(9)).resolves.toBeUndefined();await invalidateCliWindow(9);await expect(requireCliWindow(9)).rejects.toThrow('CLI_WINDOW_UNBOUND');});

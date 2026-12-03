@@ -1,0 +1,2 @@
+import {createHash,randomBytes} from 'node:crypto';import {expect,it} from 'vitest';import {Sha256Stream} from '../src/core/sha256-stream';
+it('matches standard SHA-256 across block and chunk boundaries',()=>{for(const size of [0,1,55,56,63,64,65,1024,100000]){const bytes=randomBytes(size),h=new Sha256Stream();for(let i=0;i<bytes.length;i+=37)h.update(bytes.subarray(i,i+37));expect(h.hex()).toBe(createHash('sha256').update(bytes).digest('hex'));expect(()=>h.hex()).toThrow();}});
